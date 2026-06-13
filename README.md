@@ -1,117 +1,215 @@
 # 📊 Telecom Customer Churn Analysis
 
-Python · Power BI · Pandas · Matplotlib · Seaborn
+**Python · Power BI · Pandas · Matplotlib · Seaborn**
 
 <img width="1316" height="742" alt="dashboard" src="https://github.com/user-attachments/assets/7025f514-60f5-475a-b969-ded33f1be2c1" />
 
-
+---
 
 ## 🔍 Project Overview
 
-This end-to-end data analysis project investigates why customers leave a telecom provider and quantifies the business impact of churn. Using Python for data cleaning and exploratory analysis, and Power BI for interactive dashboarding, the project surfaces four key retention triggers across 7,043 customer records.
+This end-to-end data analysis project investigates why customers leave a telecom provider and quantifies the business impact of churn. Using Python for data cleaning and exploratory analysis and Power BI for interactive dashboarding, the project identifies key customer retention drivers across **7,043 telecom customers**.
 
-Business Question: Which customer segments are most at risk of churning, and what is the revenue impact?
+**Business Question:**
+*Which customer segments are most at risk of churning, and what is the associated revenue impact?*
 
+---
 
 ## 📁 Dataset
 
-DetailInfoSourceTelco Customer Churn — KaggleRecords7,043 customersFeatures21 columns (demographics, services, billing, churn label)Target VariableChurn (Yes / No)
+| Attribute       | Details                               |
+| --------------- | ------------------------------------- |
+| Source          | Telco Customer Churn Dataset (Kaggle) |
+| Records         | 7,043 Customers                       |
+| Features        | 21 Columns                            |
+| Target Variable | Churn (Yes / No)                      |
 
+---
 
 ## 🛠️ Tools & Technologies
 
-LayerToolsData Cleaning & EDAPython · Pandas · NumPyVisualization (EDA)Matplotlib · SeabornDashboardPower BI DesktopSegmentationpd.cut() for tenure and charge bandingAnalysisCrosstab · GroupBy · Value Counts
+| Layer               | Tools                           |
+| ------------------- | ------------------------------- |
+| Data Cleaning & EDA | Python, Pandas, NumPy           |
+| Visualization (EDA) | Matplotlib, Seaborn             |
+| Dashboarding        | Power BI Desktop                |
+| Feature Engineering | pd.cut()                        |
+| Analysis            | Crosstab, GroupBy, Value Counts |
 
+---
 
 ## 🔄 Project Workflow
 
-Raw CSV  →  Python (Clean + EDA)  →  Cleaned CSV  →  Power BI Dashboard
+```text
+Raw CSV
+   ↓
+Python (Cleaning + EDA)
+   ↓
+Cleaned CSV
+   ↓
+Power BI Dashboard
+```
 
-Step 1 — Data Cleaning (Python)
+### Step 1 — Data Cleaning
 
+* Resolved blank `TotalCharges` entries using `pd.to_numeric(errors='coerce')`
+* Confirmed zero duplicate records
+* Verified null value distribution across all columns
 
-Resolved blank TotalCharges entries using pd.to_numeric(errors='coerce')
-Confirmed zero duplicate rows
-Verified null distribution across all 21 columns
+### Step 2 — Feature Engineering
 
+* Created **TenureGroup** bands:
 
-Step 2 — Feature Engineering (Python)
+  * 0–12 Months
+  * 13–24 Months
+  * 25–48 Months
+  * 49–72 Months
 
+* Created **ChargeGroup** categories:
 
-Created TenureGroup bands using pd.cut(): 0–12, 13–24, 25–48, 49–72 months
-Created ChargeGroup bands: Low / Medium / High monthly charges
+  * Low
+  * Medium
+  * High
 
+### Step 3 — Exploratory Data Analysis
 
-Step 3 — Exploratory Analysis (Python)
+* Crosstab analysis across:
 
+  * Contract Type
+  * Payment Method
+  * Internet Service
+  * Senior Citizen Status
 
-Crosstab analysis across Contract type, Payment Method, Internet Service, Seniority
-Revenue loss quantification from churned customers
-Distribution analysis via histograms, box plots, count plots
+* Quantified revenue loss from churned customers
 
+* Performed distribution analysis using:
 
-Step 4 — Dashboard (Power BI)
+  * Histograms
+  * Box Plots
+  * Count Plots
 
+### Step 4 — Power BI Dashboard
 
-Imported cleaned data
-Built 7 visuals with slicers, KPI cards, and drill-down capability
+* Imported cleaned dataset
+* Built interactive dashboard with:
 
+  * KPI Cards
+  * Slicers
+  * Drill-down capability
+  * Business insights
 
 ---
+
 ## 📈 Key Findings
 
-### FindingMetric
-1.Overall churn rate26.54%
-2.Highest-risk tenure cohort0–12 months → 1,037 churned (55% of all churned)
-3.Churn rate by high monthly charges33.98% vs 15.70% for low-charge customers
-4.Riskiest payment method is Electronic check → 45.29% of churned revenue
-5.Riskiest internet serviceFiber Optic → 1,297 churned vs 459 DSL
-6.Monthly revenue at risk$139,130 MRR from churned customers
-7.Gender split of churnNearly equal — 939 Female, 930 Male
+| Finding                          | Result                                         |
+| -------------------------------- | ---------------------------------------------- |
+| Overall Churn Rate               | 26.54%                                         |
+| Highest-Risk Tenure Cohort       | 0–12 Months → 1,037 churned customers          |
+| Monthly Charge Impact            | High: 33.98% churn vs Low: 15.70%              |
+| Riskiest Payment Method          | Electronic Check → 45.29% of churned customers |
+| Internet Service with Most Churn | Fiber Optic → 1,297 churned customers          |
+| Monthly Revenue at Risk          | $139,130                                       |
+| Gender Split                     | Nearly Equal (939 Female, 930 Male)            |
 
 ---
+
 ## 💡 Business Recommendations
 
+### 1. Focus on New Customers
 
-1.Target new customers in their first year — 0–12 month cohort churns at the highest rate; launch onboarding loyalty programs at months 3, 6, and 9
-2.Incentivize annual contract upgrades — month-to-month customers have the highest churn; offer discounts for switching to 1- or 2-year contracts
-3.Review pricing for high-charge customers — 33.98% churn rate among high-charge tier suggests perceived value mismatch
-4.Investigate Electronic check experience — 45.29% of churned revenue comes from this payment method; explore friction in the payment process
-5.Audit Fiber Optic service quality — disproportionately high churn among Fiber Optic users may indicate service reliability issues
+The 0–12 month customer segment accounts for the highest churn volume. Implement onboarding and loyalty campaigns during months 3, 6, and 9.
+
+### 2. Promote Long-Term Contracts
+
+Encourage customers to move from month-to-month plans to annual contracts through discounts and retention offers.
+
+### 3. Review High-Charge Plans
+
+Customers in the high-charge tier exhibit significantly higher churn rates, indicating potential pricing or value concerns.
+
+### 4. Investigate Electronic Check Users
+
+Electronic Check customers represent the largest share of churned customers and may experience payment-related friction.
+
+### 5. Evaluate Fiber Optic Service Quality
+
+Fiber Optic customers account for the largest churn volume and may require service quality assessment.
 
 ---
 
 ## 📊 Power BI Dashboard
 
-The interactive dashboard includes:
+The dashboard includes:
 
+* 📌 4 KPI Cards
 
-4 KPI Cards — Total Customers, Churned Customers, Churn Rate, Revenue Risk
-Contract-type slicer — filter entire dashboard by Month-to-month / One year / Two year
-Churned Customers by Gender — bar chart (939F vs 930M)
-Churn Rate by Monthly Charges — horizontal bar (High 33.98% / Medium 28.97% / Low 15.70%)
-Churned Customers by TenureGroup — bar chart with counts per cohort
-Churn Customers by Internet Service — grouped bar (DSL vs Fiber Optic vs No service)
-Churn Rate by Payment Method — treemap (Electronic check 45.29% dominant)
+  * Total Customers
+  * Churned Customers
+  * Churn Rate
+  * Revenue Risk
 
+* 📌 Contract Type Slicer
+
+  * Month-to-Month
+  * One Year
+  * Two Year
+
+* 📌 Churned Customers by Gender
+
+* 📌 Churn Rate by Monthly Charges
+
+* 📌 Churned Customers by Tenure Group
+
+* 📌 Churned Customers by Internet Service
+
+* 📌 Churn Rate by Payment Method
 
 ---
+
+## 📂 Repository Structure
+
+```text
+telecom-churn-analysis/
+│
+├── churnanalysis.ipynb
+├── Telco-Customer-Churn.csv
+├── churn_cleaned.csv
+├── TelecomChurnDashboard.pbix
+├── dashboard.png
+└── README.md
+```
+
+---
+
 ## ▶️ How to Run
 
-Python Notebook
+### Install Dependencies
 
-bash# Install dependencies
+```bash
 pip install pandas numpy matplotlib seaborn
+```
 
-# Launch notebook
+### Launch Notebook
+
+```bash
 jupyter notebook churnanalysis.ipynb
+```
+
+### Open Power BI Dashboard
+
+1. Open `TelecomChurnDashboard.pbix`
+2. Update data source path if required
+3. Click **Refresh**
+4. Explore the dashboard using slicers
 
 ---
 
-
----
 ## 🤝 Connect
 
-Busi Mounika · Entry-Level Data Analyst
+**Busi Mounika**
+*Entry-Level Data Analyst*
 
-📧 mounikabusi1711@gmail.com
+📧 [mounikabusi1711@gmail.com](mailto:mounikabusi1711@gmail.com)
+
+🔗 LinkedIn | Portfolio
